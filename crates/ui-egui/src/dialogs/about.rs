@@ -12,9 +12,16 @@ fn info() -> AboutInfo {
         openpdf_engine::build_info::version(),
     )
     .built_with("Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)");
-    info.links(openpdf_engine::links::LINKS.iter().enumerate().map(|(i, l)| {
-        let label = if i == 0 { tl!("Join our Discord") } else { tl!(l.label) };
-        AboutLink::new(label.to_string(), l.url).icon(IconId::new(l.icon))
+    info.links(openpdf_engine::links::LINKS.iter().map(|link| {
+        // The dialog shares a single row among these links. Name each destination in its own right.
+        let label = match link.command {
+            "help.discord" => "Discord",
+            "help.app_page" => "PdfCraft",
+            "help.github" => "GitHub",
+            "help.website" => "ArtCraft",
+            _ => tl!(link.label),
+        };
+        AboutLink::new(label.to_owned(), link.url).icon(IconId::new(link.icon))
     }))
 }
 

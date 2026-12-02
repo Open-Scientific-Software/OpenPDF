@@ -67,3 +67,13 @@ fn about_dialog_has_contributors_and_models_tabs() {
     h.run_steps(4);
     assert!(h.query_all_by_label("Anthropic").count() >= 1);
 }
+
+#[test]
+fn narrow_about_links_show_the_destination_names_in_full() {
+    let mut h = harness(|app| app.set_option(&egui::Context::default(), "dialog", "about").unwrap());
+    h.set_size(egui::vec2(620.0, 540.0));
+    h.run_steps(6);
+    for name in ["Discord", "PdfCraft", "GitHub", "ArtCraft"] {
+        assert!(h.query_all_by_label(name).any(|node| node.rect().width() >= 66.0), "missing About link {name}");
+    }
+}
