@@ -305,7 +305,7 @@ impl OpenPDFApp {
             left: LeftPanel::AllTools,
             last_right: RightPanel::Comments,
             notice_inset: 0.0,
-            toolbar_tools_open: true,
+            toolbar_margin_x: side_panels::DEFAULT_TOOLBAR_X,
             default_tools_width: side_panels::TOOLS_WIDTH,
             right_before_read: None,
             comments_panel_closed: false,

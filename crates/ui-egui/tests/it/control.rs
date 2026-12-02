@@ -2125,3 +2125,19 @@ fn a_horizontal_toolbar_fits_its_controls_above_or_below_the_page() {
         }
     }
 }
+
+/// The default floating rail tracks the reading edge of the page when language or window width changes.
+#[test]
+fn the_floating_toolbar_stays_in_the_page_margin_in_arabic() {
+    use egui::accesskit::Role;
+    let (mut h, c) = harness();
+    ok(&mut h, &c, "ui.set", json!({"key":"language","value":"ar"}));
+    for width in [900.0, 1100.0] {
+        h.set_size(egui::vec2(width, 680.0));
+        h.run_steps(6);
+        let rail = h.query_all_by_role(Role::Toolbar).find(|n| n.rect().height() > n.rect().width()).unwrap().rect();
+        let page = h.get_by_role(Role::Canvas).rect();
+        let gap = page.right() - rail.right();
+        assert!((0.0..=20.0).contains(&gap), "page {page:?}, toolbar {rail:?}, gap {gap}");
+    }
+}

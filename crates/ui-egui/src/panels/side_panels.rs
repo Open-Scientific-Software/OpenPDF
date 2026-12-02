@@ -178,6 +178,7 @@ pub(crate) const TOOLS_WIDTH: f32 = 272.0;
 /// after the splitter); the rail is 52 points wide, so it starts 10 points past the pane to end just inside that edge
 /// and leave the page's margin beyond it to the page.
 const TOOLBAR_INSET: f32 = 10.0;
+pub(crate) const DEFAULT_TOOLBAR_X: f32 = TOOLS_WIDTH + TOOLBAR_INSET;
 
 /// The arrangement of a new install: Tools at the start edge, the side-panel rail at the window edge,
 /// and the toolbar floating at the start of the page area. The side panels form one collapsed group.
@@ -190,30 +191,23 @@ pub fn default_workspace(rail_side: DockSide) -> Workspace<PanelId> {
     let (start, end) = if rail_edge(rail_side) == DockEdge::Start { (vec![side, tools], Vec::new()) } else { (vec![tools], vec![side]) };
     let page = Node::split(Axis::X, SplitSize::Ratio(PAGE_SHARE), Node::tabs(vec![PanelId::Document], 0), Node::dock(DockEdge::End, end));
     let root = Node::split(Axis::X, SplitSize::Ratio(START_SHARE), Node::dock(DockEdge::Start, start), page);
-    let rect = egui::Rect::from_min_size(egui::pos2(TOOLS_WIDTH + TOOLBAR_INSET, 14.0), egui::vec2(48.0, 400.0));
+    let rect = egui::Rect::from_min_size(egui::pos2(DEFAULT_TOOLBAR_X, 14.0), egui::vec2(48.0, 400.0));
     let floating = Floating::new(1, toolbar, rect);
     Workspace::new(Layout::new(Some(root), vec![floating]))
 }
 
-/// The floating quick toolbar sits in the left margin of the page area, as production's does. The page area starts where
-/// the Tools pane ends, so the toolbar moves by the pane's width when the pane closes and opens, and stays clear of the
-/// page text. A toolbar the user has dragged elsewhere (not in the strip the pane's edge defines) stays where it is.
-fn keep_toolbar_in_the_margin(app: &mut OpenPDFApp) {
-    let open = app.dock.layout().contains(&PanelId::Tools);
-    if open == app.toolbar_tools_open {
-        return;
-    }
-    app.toolbar_tools_open = open;
+/// Follow the rendered document edge across resizing, docking and reading-direction changes.
+fn keep_toolbar_in_the_margin(app: &mut OpenPDFApp, ui: &Ui, page: egui::Rect, origin: f32) {
     let Some(rect) = toolbar_rect(&app.dock) else { return };
-    let x = rect.min.x;
-    let target = if open {
-        (x < app.default_tools_width).then_some(x + app.default_tools_width)
-    } else {
-        (x >= app.default_tools_width).then_some((x - app.default_tools_width).max(0.0))
-    };
-    if let Some(x) = target.filter(|x| x.is_finite()) {
-        move_toolbar(app, rect.translate(egui::vec2(x - rect.min.x, 0.0)));
+    let inset = (TOOLBAR_INSET - DockSizes::of_scope(ui).gap).max(0.0);
+    let x = if crate::i18n::current().rtl() { page.right() - inset - rect.width() } else { page.left() + inset };
+    let target = (x - origin).max(0.0);
+    // A dragged toolbar keeps its chosen position. Only the previously anchored rail follows.
+    if (rect.left() - app.toolbar_margin_x).abs() < 1.0 && (rect.left() - target).abs() >= 1.0 && target.is_finite() {
+        move_toolbar(app, rect.translate(egui::vec2(target - rect.left(), 0.0)));
+        ui.ctx().request_repaint();
     }
+    app.toolbar_margin_x = target;
 }
 
 /// The floating toolbar's window rect, `None` when the toolbar is docked or closed.
@@ -245,12 +239,6 @@ fn fit_tools_to_window(app: &mut OpenPDFApp, ui: &Ui) {
     }
     if Arc::make_mut(&mut app.dock).apply(Action::resize_column(PanelId::Tools, width), false, permissions).is_ok() {
         app.default_tools_width = width;
-        if app.toolbar_tools_open
-            && let Some(rect) = toolbar_rect(&app.dock)
-            && (rect.left() - previous - TOOLBAR_INSET).abs() <= 1.0
-        {
-            move_toolbar(app, rect.translate(egui::vec2(width - previous, 0.0)));
-        }
     }
 }
 
@@ -465,6 +453,7 @@ fn refresh_specs(app: &mut OpenPDFApp, ui: &Ui) {
 
 /// The dock's panels over the app in one pass.
 struct Panels<'a> {
+    document_rect: Option<egui::Rect>,
     app: &'a mut OpenPDFApp,
 }
 
@@ -504,6 +493,7 @@ impl DockPanels<PanelId> for Panels<'_> {
                 Some(rect.height())
             }
             GroupAt::Show(rect) if panels.contains(&PanelId::Document) => {
+                self.document_rect = Some(rect);
                 document_view(self.app, ui, rect);
                 Some(rect.height())
             }
@@ -613,7 +603,6 @@ pub fn dock(app: &mut OpenPDFApp, ui: &mut Ui) {
     let organizing = app.active_ids().and_then(|(index, _)| app.views.get(index)).is_some_and(|view| view.organize);
     let toolbar = active && !app.hotbar_hidden() && !organizing && !expanded;
     let anchor = rail_anchor(app);
-    keep_toolbar_in_the_margin(app);
     fit_tools_to_window(app, ui);
     refresh_specs(app, ui);
     let workspace = Arc::clone(&app.dock);
@@ -646,7 +635,8 @@ pub fn dock(app: &mut OpenPDFApp, ui: &mut Ui) {
     }
     let shown = std::mem::take(&mut app.dock_shown);
     let specs = std::mem::take(&mut app.dock_specs);
-    let mut panels = Panels { app: &mut *app };
+    let origin = ui.available_rect_before_wrap().left();
+    let mut panels = Panels { app: &mut *app, document_rect: None };
     // The side panels' icons are production's rail: they stay beside the expanded column, a click on one opens its
     // panel docked, and a click on the open panel's icon closes it.
     let config = DockConfig::default()
@@ -661,6 +651,7 @@ pub fn dock(app: &mut OpenPDFApp, ui: &mut Ui) {
         Some(panel) => area.rail_footer(panel).show(ui),
         None => area.show(ui),
     };
+    let page = panels.document_rect;
     app.dock_specs = specs;
     app.dock_shown = shown;
     let before = right_of(&app.dock);
@@ -671,6 +662,9 @@ pub fn dock(app: &mut OpenPDFApp, ui: &mut Ui) {
             // The area drops what the workspace refuses; one refused here is stale, not the user's mistake.
             drop(dock.apply(action, false, permissions));
         }
+    }
+    if let Some(page) = page {
+        keep_toolbar_in_the_margin(app, ui, page, origin);
     }
     let after = right_of(&app.dock);
     if after != before {
@@ -1246,6 +1240,18 @@ mod tests {
             (toolbar_x(&open) - open.state().default_tools_width - TOOLBAR_INSET).abs() < 1.0,
             "the default arrangement keeps the toolbar beside the Tools pane"
         );
+    }
+
+    #[test]
+    fn a_manually_positioned_toolbar_keeps_its_position_when_the_reading_direction_changes() {
+        let mut h = harness(|_| {});
+        let rect = toolbar_rect(&h.state().dock).unwrap();
+        let custom = rect.translate(egui::vec2(80.0, 18.0));
+        move_toolbar(h.state_mut(), custom);
+        h.state_mut().set_option(&egui::Context::default(), "language", "ar").unwrap();
+        h.set_size(egui::vec2(1000.0, 680.0));
+        h.run_steps(6);
+        assert_eq!(toolbar_rect(&h.state().dock), Some(custom));
     }
 
     fn tools_x(h: &Harness<'static, OpenPDFApp>) -> f32 {
