@@ -44,6 +44,19 @@ fn home_shows_welcome_and_tools() {
     assert!(h.query_all_by_role_and_label(egui::accesskit::Role::Button, "Open…").count() >= 1, "Open stays reachable");
 }
 
+/// Home gives its cards the space the document editor reserves for editing controls.
+#[test]
+fn home_tool_list_leaves_more_room_for_cards_than_the_document_editor() {
+    let mut h = harness(|_| {});
+    h.set_size(egui::vec2(800.0, 640.0));
+    h.run_steps(6);
+    let home_start = h.get_by_label_contains("Welcome to OpenPDF").rect().left();
+    h.state_mut().open_bytes(&egui::Context::default(), "layout.pdf", None, FIXTURE.to_vec()).unwrap();
+    h.run_steps(6);
+    let page_start = h.get_by_role_and_label(egui::accesskit::Role::Canvas, "Pages").rect().left();
+    assert!(home_start < page_start, "Home content starts at {home_start}, document content at {page_start}");
+}
+
 /// Starting the app makes its Home and navigation rail icons available to the renderer.
 #[test]
 fn app_start_registers_its_icons() {
