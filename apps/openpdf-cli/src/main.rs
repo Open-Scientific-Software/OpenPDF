@@ -94,7 +94,7 @@ openpdf-cli run    --script steps.json [--root DIR] [--report]
     "\
 openpdf-cli ui     --control FILE <method> [key=value …] [--out shot.png]
                                                            drive a running app started with --control FILE
-Project: https://github.com/Open-Scientific-Software/OpenPDF\nOriginal PdfCraft: https://github.com/storytold/pdfcraft"
+help and feedback: https://discord.gg/artcraft"
 );
 
 fn main() -> ExitCode {

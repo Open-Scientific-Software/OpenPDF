@@ -16,7 +16,7 @@ sha256 = "cd7032ea33b71427f188e34ffb4aee9d6868a57fd196037c5c8b2be03a2a0352"
 [[document]]
 source = "NOTICE"
 destination = "NOTICE"
-sha256 = "7e37e91fa88a0c55c34f770e2c220c7618b1f6cb2c8da7dfcab13bd58e1e5c58"
+sha256 = "af8c5d46ee2094ea0f1998c66db923b4b0e32ff07af97dca89f8542524f6959f"
 
 [[document]]
 source = "vendor/edit-session/LICENSE-MIT"
@@ -59,6 +59,11 @@ sha256 = "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
 source = "assets/fonts/OFL-JetBrainsMono.txt"
 destination = "assets/fonts/OFL-JetBrainsMono.txt"
 sha256 = "a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697"
+
+[[document]]
+source = "assets/icons/LICENSE-freehand-highlighter.txt"
+destination = "assets/icons/LICENSE-freehand-highlighter.txt"
+sha256 = "83cba0ac883f6ef4866e457536bf58727a5702ebf6e7b407579e4f1863ca4c7d"
 
 [[document]]
 source = "assets/icons/LICENSE-lucide.txt"
@@ -115,31 +120,33 @@ sha256 = "ddb846513d92153d8fa16b18ed3e7c86953a582f0d2f49f02b29f1bd569dac58"
 origin = "https://raw.githubusercontent.com/ralovich/prc-rs/287b671bb5b31b05efb5ec1b98f7c359b9e4dd7d/LICENSE"
 
 [[document]]
-source = "vendor/hayro-interpret/LICENSE-APACHE"
+source = "licenses/pdf-backend/hayro-interpret/LICENSE-APACHE"
 licences = ["Apache-2.0"]
-destination = "vendor/hayro-interpret/LICENSE-APACHE"
+destination = "licenses/pdf-backend/hayro-interpret/LICENSE-APACHE"
 sha256 = "0cec06e0e55fbc3dc5cee4fca9b607f66cb8f4e4dbcf3b3c013594dd156732e9"
 
 [[document]]
-source = "vendor/hayro-interpret/LICENSE-MIT"
+source = "licenses/pdf-backend/hayro-interpret/LICENSE-MIT"
 licences = ["MIT"]
-destination = "vendor/hayro-interpret/LICENSE-MIT"
+destination = "licenses/pdf-backend/hayro-interpret/LICENSE-MIT"
 sha256 = "51b50e6120c344dcc146bbd6375ca1c78e079d97c8bea76e67a53d6ff0efebac"
 
 [[document]]
-source = "vendor/hayro-interpret/assets/CGATS_LICENSE.txt"
-destination = "vendor/hayro-interpret/assets/CGATS_LICENSE.txt"
+source = "licenses/pdf-backend/hayro-interpret/assets/CGATS_LICENSE.txt"
+licences = ["CC0-1.0"]
+destination = "licenses/pdf-backend/hayro-interpret/assets/CGATS_LICENSE.txt"
 sha256 = "469d87b5fa48f8aaf69e25f4fcac3a309c97dbb7d561b917638abdb640e004d9"
 
 [[document]]
-source = "vendor/hayro-interpret/assets/LICENSE_FOXIT"
-destination = "vendor/hayro-interpret/assets/LICENSE_FOXIT"
+source = "licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"
+licences = ["BSD-3-Clause"]
+destination = "licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"
 sha256 = "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
 
 [[document]]
-source = "vendor/hayro-cmap/assets/LICENSE.txt"
+source = "licenses/pdf-backend/hayro-cmap/LICENSE.txt"
 licences = ["BSD-3-Clause"]
-destination = "vendor/hayro-cmap/assets/LICENSE.txt"
+destination = "licenses/pdf-backend/hayro-cmap/LICENSE.txt"
 sha256 = "742665db9c8e1bc72603c6d319ca3e90b83bd6d95202f0cd4ef11068a07a9c29"
 
 [[document]]
@@ -179,10 +186,112 @@ licence = "MIT"
 documents = ["licenses/egui-emoji-icon-font-mit-license.txt"]
 
 [[bundled]]
+crate = "craft-pdf"
+path = "src/fonts/std14_metrics.rs"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
 crate = "hayro-interpret"
 path = "src/font/generated/metrics.rs"
 licence = "MIT OR Apache-2.0"
-documents = ["vendor/hayro-interpret/LICENSE-MIT", "vendor/hayro-interpret/LICENSE-APACHE"]
+documents = ["licenses/pdf-backend/hayro-interpret/LICENSE-MIT", "licenses/pdf-backend/hayro-interpret/LICENSE-APACHE"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitDingbats.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitFixed.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitFixedBold.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitFixedBoldItalic.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitFixedItalic.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSans.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSansBold.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSansBoldItalic.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSansItalic.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSerif.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSerifBold.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSerifBoldItalic.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSerifItalic.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/FoxitSymbol.pfb"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
+
+[[bundled]]
+crate = "hayro-interpret"
+path = "assets/CGATS001Compat-v2-micro.icc"
+licence = "CC0-1.0"
+documents = ["licenses/pdf-backend/hayro-interpret/assets/CGATS_LICENSE.txt"]
+
+[[bundled]]
+crate = "hayro-cmap"
+path = "assets/cmaps.brotli"
+licence = "BSD-3-Clause"
+documents = ["licenses/pdf-backend/hayro-cmap/LICENSE.txt"]
 
 [[bundled]]
 crate = "icu_segmenter_data"
@@ -195,3 +304,4365 @@ crate = "craft-prc"
 path = "src/acof/table.rs"
 licence = "MIT"
 documents = ["licenses/prc-rs-LICENSE.txt"]
+
+[[document]]
+source = "licenses/LICENSE-SCOWL.txt"
+destination = "licenses/LICENSE-SCOWL.txt"
+licences = ["LicenseRef-SCOWL-2020.12.07"]
+sha256 = "c13a7cdbc6f3ea13a7eb8f699fa860d1dab661804cbad73610ae265444317aaf"
+
+[[bundled]]
+crate = "craft-text"
+path = "assets/spell/en-us-scowl-50.txt.deflate"
+licence = "LicenseRef-SCOWL-2020.12.07"
+documents = ["licenses/LICENSE-SCOWL.txt"]
+
+[[document]]
+source = "licenses/icon-catalogue/lucide.txt"
+destination = "licenses/icon-catalogue/lucide.txt"
+licences = ["ISC", "MIT"]
+sha256 = "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-center-horizontal.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-center-vertical.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-center.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-end-horizontal.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-end-vertical.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-justify.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-right.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-start-horizontal.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/align-start-vertical.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/app-window.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/arrow-down-wide-narrow.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/arrow-left-right.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/arrow-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/arrow-up-down.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/arrow-up-narrow-wide.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/ban.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/bandage.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/blend.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/bold.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/bookmark.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/box.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/brush-cleaning.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/brush.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/calendar.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/case-sensitive.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/case-upper.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/chart-line.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/check.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/chevron-down.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/chevron-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/chevron-right.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/chevron-up.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/chevrons-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/chevrons-right.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/circle-alert.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/circle-check.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/circle-dashed.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/circle-dot.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/circle-x.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/circle.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/clock.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/cloud.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/compass.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/contrast.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/copy.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/crop.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/crosshair.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/diamond.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/droplet.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/ellipsis.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/eraser.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/external-link.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/eye-off.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/eye.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/file-plus.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/file.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/flag.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/flame.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/folder-open.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/folder.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/frame.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/funnel.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/gauge.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/globe.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/grid-2x2.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/grid-3x3.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/grip-vertical.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/hand.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/headphones.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/house.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/image.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/info.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/italic.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/keyboard.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/lasso-select.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/lasso.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/layers.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/layout-grid.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/ligature.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/link-2.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/link.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/list-ordered.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/list.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/lock-open.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/lock.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/lollipop.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/magnet.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/mail.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/maximize-2.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/menu.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/message-square.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/minus.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/monitor.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/moon.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/mouse-pointer-2.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/move.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/navigation.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/paint-bucket.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/palette.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/panel-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/panel-right.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/panels-top-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pause.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pen-tool.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pencil.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pentagon.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pilcrow-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pilcrow-right.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pilcrow.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pin.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pipette.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/play.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/plus.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/pointer.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/rectangle-horizontal.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/rectangle-vertical.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/redo-2.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/refresh-cw.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/rotate-ccw.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/rotate-cw.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/ruler.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/save.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/scan-line.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/scan.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/scissors.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/search.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/settings.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/slash.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/slice.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/sliders-horizontal.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/sparkles.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/spline.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/split.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/square-dashed.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/square-plus.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/square-split-horizontal.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/square-split-vertical.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/square-x.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/square.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/squares-intersect.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/stamp.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/star.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/step-back.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/step-forward.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/strikethrough.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/subscript.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/sun.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/superscript.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/swatch-book.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/text-cursor.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/thumbs-down.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/thumbs-up.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/toggle-left.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/toggle-right.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/trash.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/triangle-alert.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/triangle.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/type.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/underline.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/undo-2.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/unlink.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/volume-off.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/wand-sparkles.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/wand.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/x.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/zoom-in.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/lucide/zoom-out.svg"
+licence = "ISC AND MIT"
+documents = ["licenses/icon-catalogue/lucide.txt"]
+
+[[document]]
+source = "licenses/icon-catalogue/carbon.txt"
+destination = "licenses/icon-catalogue/carbon.txt"
+licences = ["Apache-2.0"]
+sha256 = "037b3e9eaff51477b270e9082f54b99175e4dd893548654f00995045b68294b8"
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/add--alt.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/add.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/align--horizontal-center.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/align--horizontal-left.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/align--horizontal-right.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/align--vertical-bottom.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/align--vertical-center.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/align--vertical-top.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/application--web.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/arrow--left.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/arrows--horizontal.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/arrows--vertical.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/bookmark.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/calendar.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/chart--line.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/chat.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/checkmark--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/checkmark.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/chevron--down.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/chevron--left.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/chevron--right.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/chevron--up.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/circle--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/circle-dash.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/clean.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/close--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/close.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/cloud.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/color-palette.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/compass.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/contrast.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/copy.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/crop.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/cube.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/cursor--2.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/curved-line--solid.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/cut.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/diamond--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/document--add.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/document.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/double-chevron--left.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/double-chevron--right.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/draggable.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/earth.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/edit.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/email.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/erase.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/error--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/eyedropper.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/filter.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/fire.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/flag.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/folder--open.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/folder.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/gradient.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/grid.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/headphones.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/home.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/image.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/information.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/intersect.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/keyboard.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/lasso.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/launch.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/layers.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/link.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/list--bulleted.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/list--numbered.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/location--current.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/locked.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/magic-wand.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/maximize.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/menu.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/meter.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/misuse.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/moon.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/move.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/open-panel--left.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/open-panel--right.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/overflow-menu--horizontal.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/paint-brush.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/pause.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/pen--fountain.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/pentagon--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/pin.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/play.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/radio-button--checked.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/rain-drop.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/redo.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/renew.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/rotate--clockwise.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/rotate--counterclockwise.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/ruler.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/save.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/scan--alt.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/scan.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/screen.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/search.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/select--01.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/settings--adjust.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/settings.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/skip--back.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/skip--forward.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/sort--ascending.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/sort--descending.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/square--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/stamp.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/star.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/subtract.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/sun.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/target.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/template.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/text--align--center.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/text--align--justify.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/text--align--left.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/text--align--right.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/text--font.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/thumbs-down.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/thumbs-up.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/time.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/toggle-off.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/toggle-on.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/touch--1.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/trash-can.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/triangle--outline.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/undo.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/unlink.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/unlocked.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/view--matrix.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/view--off.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/view.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/volume--mute.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/warning--alt.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/warning--diamond.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/zoom--in.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/carbon/zoom--out.svg"
+licence = "Apache-2.0"
+documents = ["licenses/icon-catalogue/carbon.txt"]
+
+[[document]]
+source = "licenses/icon-catalogue/phosphor.txt"
+destination = "licenses/icon-catalogue/phosphor.txt"
+licences = ["MIT"]
+sha256 = "b5b1f1da112d18ea2147decfd48ddc1bf2b5aeb6c265381579340e95b15a2bb2"
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/adjustment-layer.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/align-bottom.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/align-center-horizontal.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/align-center-vertical.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/align-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/align-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/align-top.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/app-window.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrow-bend-up-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrow-clockwise.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrow-counter-clockwise.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrow-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrow-square-out.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrow-u-up-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrow-u-up-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrows-clockwise.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrows-down-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrows-left-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrows-out-cardinal.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrows-out-simple.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/arrows-split.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/bandage-sparkle.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/bandaids.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/bezier-curve.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/bookmark-simple.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/broom.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/brush-replace.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/calendar.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/caret-double-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/caret-double-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/caret-down.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/caret-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/caret-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/caret-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/chart-line.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/chat.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/check-circle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/check.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/circle-dashed.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/circle-filled.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/circle-half.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/circle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/clip-below.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/clip-release.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/clock.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/cloud.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/compass.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/convert-point.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/copy.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crop-overlay-diagonal.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crop-overlay-golden-ratio.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crop-overlay-golden-spiral.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crop-overlay-grid.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crop-overlay-thirds.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crop-overlay-triangle.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crop.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/crosshair.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/cube.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/cursor-text.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/cursor.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/dash-align-corners.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/dash-align-exact.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/diamond.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/direct-select.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-bottom.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-hcenter.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-horizontal.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-left.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-right.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-top.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-vcenter.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/distribute-vertical.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/dots-six-vertical.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/dots-three.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/drop.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/envelope-simple.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/eraser-background.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/eraser-magic.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/eraser.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/extract-clip.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/eye-slash.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/eye.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/eyedropper.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/file-plus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/file.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/flag.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/flame.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/floppy-disk.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/folder-open.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/folder.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/font-similar.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/font-variable.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/frame-corners.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/funnel.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/fx.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gauge.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gear.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/globe.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gradient-angle.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gradient-diamond.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gradient-linear.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gradient-radial.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gradient-reflected.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/gradient-swatch.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/grid-four.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/grid-nine.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/hand-pointing.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/hand.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/headphones.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/house.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/image.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/info.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/insert-clip.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/intersect-square.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/intersect.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-auto-bezier.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-bezier.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-continuous-bezier.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-ease-in.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-ease-out.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-hold.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-linear-filled.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/key-linear.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyboard.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyframe-auto-bezier.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyframe-bezier.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyframe-ease-in.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyframe-ease-out.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyframe-easy-ease.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyframe-hold.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/keyframe-linear.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/knife.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/lasso-magnetic.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/lasso-select.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/lasso.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/layer-mask.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/layout.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/lift-clip.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/line-segment.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/link-break.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/link-simple-horizontal.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/link.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/list-bullets.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/list-numbers.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/list.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/lock-open.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/lock.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/lollipop.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/magic-wand.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/magnet.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/magnifying-glass-minus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/magnifying-glass-plus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/magnifying-glass.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/mark-in.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/mark-out.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/marquee-column.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/marquee-row.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/minus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/monitor.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/moon.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/navigation-arrow.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/overwrite-clip.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/paint-brush.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/paint-bucket.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/painting-symmetry.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/palette.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/panel-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/panel-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/paragraph.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/pause.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/pen-add-anchor.svg"
+licence = "MIT AND ISC"
+documents = ["LICENSE-MIT", "licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/pen-curvature.svg"
+licence = "MIT AND ISC"
+documents = ["LICENSE-MIT", "licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/pen-delete-anchor.svg"
+licence = "MIT AND ISC"
+documents = ["LICENSE-MIT", "licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/pen-freeform.svg"
+licence = "MIT AND ISC"
+documents = ["LICENSE-MIT", "licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/pen-nib.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/pencil-simple.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/perspective.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/play.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/plus-square.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/plus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/polygon.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/prohibit.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/protractor.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/push-pin.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/quick-selection.svg"
+licence = "MIT AND ISC"
+documents = ["LICENSE-MIT", "licenses/icon-catalogue/lucide.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/radio-button.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/rectangle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/route-curved.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/route-elbow.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/route-straight.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/ruler.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/scaling.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/scan.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/scissors.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/selection.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/skip-back.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/skip-forward.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/slice-select.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/sliders-horizontal.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/sort-ascending.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/sort-descending.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/sparkle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/speaker-simple-slash.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/square-dashed-mouse-pointer.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/square-split-horizontal.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/square-split-vertical.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/square.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/squares-four.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stack.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stamp.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/star-filled.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/star.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-align-center.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-align-inside.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-align-outside.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-cap-butt.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-cap-round.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-cap-square.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-join-bevel.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-join-miter.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/stroke-join-round.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/sun.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/swatches.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/symmetry-diagonal.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/symmetry-dual.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/symmetry-horizontal.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/symmetry-vertical.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/sync-lock.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-align-bottom.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-align-center.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-align-justify.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-align-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-align-middle.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-align-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-align-top.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-b.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-italic.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-strikethrough.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-t.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-underline.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/text-warp.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/thumbs-down.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/thumbs-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/toggle-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/toggle-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/trash.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/triangle-right.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/triangle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/type-mask-vertical.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/type-mask.svg"
+licence = "MIT OR Apache-2.0"
+documents = ["LICENSE-MIT", "LICENSE-APACHE"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/warning-circle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/warning-diamond.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/warning.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/x-circle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/x-square.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/phosphor/x.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/phosphor.txt"]
+
+[[document]]
+source = "licenses/icon-catalogue/tabler.txt"
+destination = "licenses/icon-catalogue/tabler.txt"
+licences = ["MIT"]
+sha256 = "b740a1d46122672da62833e97f7e7c8a13fa85cbc7445b584b297cc00dde93db"
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/adjustments-horizontal.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/alert-circle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/alert-triangle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/align-center.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/align-justified.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/align-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/align-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/app-window.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrow-back-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrow-forward-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrow-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrows-diagonal.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrows-down-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrows-exchange.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrows-move.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/arrows-split.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/artboard.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/ban.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/bandage.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/blend-mode.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/bold.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/bookmark.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/brush.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/bucket-droplet.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/calendar.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/chart-line.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/check.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/chevron-down.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/chevron-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/chevron-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/chevron-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/chevrons-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/chevrons-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/circle-check.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/circle-dashed.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/circle-dot.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/circle-x.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/circle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/clock.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/cloud.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/color-picker.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/color-swatch.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/compass.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/contrast-2.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/copy.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/crop.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/crosshair.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/cube.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/cursor-text.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/device-desktop.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/device-floppy.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/diamond.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/dots.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/droplet.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/eraser.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/external-link.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/eye-off.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/eye.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/file-plus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/file.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/filter.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/flag.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/flame.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/folder-open.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/folder.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/gauge.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/grid-3x3.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/grip-vertical.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/hand-finger.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/hand-stop.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/headphones.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/home.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/info-circle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/italic.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/keyboard.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/lasso.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layers-intersect.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-2.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-align-bottom.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-align-center.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-align-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-align-middle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-align-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-align-top.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-grid.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-sidebar-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/layout-sidebar.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/letter-case-upper.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/letter-case.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/line-scan.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/link-off.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/link.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/list-numbers.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/list.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/lock-open.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/lock.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/lollipop.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/magnet.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/mail.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/menu-2.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/message.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/minus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/moon.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/navigation.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/palette.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/pencil.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/pentagon.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/perspective.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/photo.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/pilcrow-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/pilcrow-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/pilcrow.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/pin.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/player-pause.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/player-play.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/player-skip-back.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/player-skip-forward.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/plus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/pointer.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/rectangle-vertical.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/rectangle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/refresh.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/rotate-clockwise.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/rotate.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/rubber-stamp.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/ruler.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/scan.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/scissors.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/search.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/settings.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/slash.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/slice.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/sort-ascending.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/sort-descending.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/sparkles.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/square-dashed.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/square-plus.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/square-x.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/square.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/stack-2.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/star.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/strikethrough.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/subscript.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/sun.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/superscript.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/thumb-down.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/thumb-up.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/toggle-left.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/toggle-right.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/trash.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/triangle.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/typography.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/underline.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/vector-bezier-2.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/vector-spline.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/volume-off.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/wand.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/world.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/x.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/zoom-in.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]
+
+[[bundled]]
+crate = "craft-ui-contract"
+path = "icons/tabler/zoom-out.svg"
+licence = "MIT"
+documents = ["licenses/icon-catalogue/tabler.txt"]

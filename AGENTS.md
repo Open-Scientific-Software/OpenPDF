@@ -88,9 +88,15 @@ An **asset** is any non-code material that the project includes, ships, embeds, 
 - Screenshots of Adobe software exist only as private, local observation notes under `plan/acrobat/`, which is gitignored. They must **never** be committed, published, linked, shown in docs, used as a design source to trace, or placed anywhere else in the repository or its outputs.
 - Apart from those OFL typefaces, the only Adobe-authored material allowed is **non-visual technical data** that is openly licensed and required for PDF compatibility. Each item needs its own entry in `ATTRIBUTION.toml` with `adobe_data = true`, and the list below is closed:
   - The CMap resources (BSD-3-Clause), bundled inside the `hayro-cmap` dependency.
-  - The standard-14 font metrics and encoding tables in the PDF specification. They are data, not typefaces. They are embedded as code in hayro, and as our own generated table in `crates/fonts/src/std14_metrics.rs` (approved by the owner, 2026-10-08; that file holds the data alone, so the code reading it can change without re-attesting the table), which is what generated appearances measure with and what survives hayro being retired.
+  - The standard-14 font metrics and encoding tables in the PDF specification. They are data, not typefaces. They are embedded as code in hayro, and as the byte-identical generated table in the pinned `craft-pdf` dependency at `src/fonts/std14_metrics.rs` (approved by the owner, 2026-10-08; that file holds the data alone, so the code reading it can change without re-attesting the table), which is what generated appearances measure with and what survives hayro being retired.
 
   Adding anything to this list needs the user's explicit approval.
+
+For OpenPDF 0.23.1 the owner approved the unchanged shared icon catalogue in `craft-ui-contract` at `6afe03f5b6de3c288ddcd3dbf0bb0320a2b20ca8`, including its timeline and keyframe glyphs. Lucide is the default. The exception is limited to the attributed files at this pin.
+
+For OpenPDF 0.23.1 the owner approved these exact dependency versions: `clipboard-win` 5.4.3 (BSL-1.0), `option-ext` 0.2.0 (MPL-2.0), `target-lexicon` 0.13.5 and `winx` 0.36.4 (Apache-2.0 WITH LLVM-exception), and `webpki-roots` 1.0.11 (CDLA-Permissive-2.0).
+
+OpenPDF 0.23.1 may bundle the SCOWL 2020.12.07 English spelling dictionary at SHA-256 `98c0ce61d00b916f6be5953fe18aeccad7aa5e3d0b25fa2d0f2ae0056f13a1de`, with its notices in `licenses/LICENSE-SCOWL.txt`.
 
 ### 1.2 Only open, provable licences
 

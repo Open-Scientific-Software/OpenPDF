@@ -94,6 +94,9 @@ fn check_required_ocr_metadata(source: &str, attribution: &assets::Manifest) -> 
 /// Keep their semantics distinct, and fail closed on mixed operators, grouping or exceptions
 /// rather than introducing a general SPDX parser or flattening an unsupported expression.
 fn licence_coverage(expression: &str, covered: &BTreeSet<&str>) -> Result<bool> {
+    if expression == assets::SCOWL {
+        return Ok(covered.contains(expression));
+    }
     let mut tokens = expression.split_whitespace();
     let Some(first) = tokens.next().filter(|id| assets::ALLOWED_LICENCES.contains(id)) else {
         bail!("unsupported bundle licence expression `{expression}`");
@@ -174,7 +177,9 @@ fn check(root: &Path, docs: &Documents, attribution: &assets::Manifest) -> Vec<S
         }
         let mut identifiers = BTreeSet::new();
         for id in &d.licences {
-            if !assets::ALLOWED_LICENCES.contains(&id.as_str()) || !identifiers.insert(id.as_str()) {
+            if !(assets::ALLOWED_LICENCES.contains(&id.as_str()) || (id == assets::SCOWL && d.source == "licenses/LICENSE-SCOWL.txt"))
+                || !identifiers.insert(id.as_str())
+            {
                 problems.push(format!("{}: invalid or duplicate audited licence identifier `{id}`", d.source));
             }
         }
@@ -201,7 +206,7 @@ fn check(root: &Path, docs: &Documents, attribution: &assets::Manifest) -> Vec<S
             }
         }
     }
-    for required in ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "vendor/hayro-interpret/assets/LICENSE_FOXIT"]
+    for required in ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
         .into_iter()
         .chain(attribution.asset.iter().map(|a| a.licence_file.as_str()))
     {
@@ -281,7 +286,7 @@ mod tests {
         static NEXT: AtomicU64 = AtomicU64::new(0);
         let root = std::env::temp_dir().join(format!("openpdf-license-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
         std::fs::create_dir_all(&root).unwrap();
-        let document = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "vendor/hayro-interpret/assets/LICENSE_FOXIT"]
+        let document = ["LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "licenses/pdf-backend/hayro-interpret/assets/LICENSE_FOXIT"]
             .into_iter()
             .map(|p| {
                 let path = root.join(p);
