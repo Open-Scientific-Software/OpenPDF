@@ -18,6 +18,16 @@ pub(crate) mod doc_tabs;
 mod mode_bar;
 pub(crate) mod view_rail;
 
+pub(crate) const DOCUMENT_TAB_HEIGHT: f32 = 35.0;
+/// AppKit window buttons keep their physical height as the user scales the interface.
+pub(crate) fn document_tab_height(ctx: &egui::Context) -> f32 {
+    if matches!(craft::ui::runtime::windows::WindowHost::of(ctx).frame(), craft::ui::shell::Frame::Inset(_)) {
+        DOCUMENT_TAB_HEIGHT.max(27.0 / ctx.zoom_factor())
+    } else {
+        DOCUMENT_TAB_HEIGHT
+    }
+}
+
 pub(crate) const HOME_ICON: &str = "home";
 
 /// Compose the window: title bar, mode bar, view rail and the dock, whose document panel holds the
@@ -99,7 +109,16 @@ fn title_bar(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
     let theme_label = format!("{}: {theme_label}", tl!("Display theme"));
     #[cfg(target_os = "macos")]
     crate::platform::macos_titlebar::align_controls(&ctx, ui.available_height(), ui.layout().prefer_right_to_left());
-    let out = TitleBar::new()
+    let bar = TitleBar::new();
+    let bar = match craft::ui::runtime::windows::WindowHost::of(&ctx).frame() {
+        craft::ui::shell::Frame::Inset(mut inset) => {
+            // AppKit keeps the traffic lights at their native size while the interface zooms.
+            inset.leading = inset.leading.max(86.0 / ctx.zoom_factor());
+            bar.frame(craft::ui::shell::Frame::Inset(inset))
+        }
+        _ => bar,
+    };
+    let out = bar
         .trailing(|ui, _| {
             Button::command("help.discord").label("Discord").icon(IconId::new("messages-square")).tooltip(tl!("Join the ArtCraft Discord")).show(ui);
             IconButton::command(IconId::new("circle-help"), "help.shortcuts").show(ui);
@@ -113,11 +132,15 @@ fn title_bar(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
         })
         .show(ui, |ui, _| {
             let home = app.active.is_none() && !app.combine_showing();
-            if IconButton::new(IconId::new(HOME_ICON)).label(tl!("Home")).selected(home).show(ui).clicked() {
+            let home = IconButton::new(IconId::new(HOME_ICON)).label(tl!("Home")).selected(home).show(ui);
+            if home.clicked() {
                 app.active = None;
                 app.combine_tab.focused = false;
             }
-            doc_tabs::strip(app, ui, Place::Main);
+            let mut lane = ui.available_rect_before_wrap();
+            lane.min.y = home.response().rect.top();
+            lane.max.y = home.response().rect.bottom();
+            ui.scope_builder(egui::UiBuilder::new().max_rect(lane), |ui| doc_tabs::strip(app, ui, Place::Main));
         })
         .output;
     if out.close_requested {

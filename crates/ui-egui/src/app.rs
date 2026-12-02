@@ -565,6 +565,13 @@ impl OpenPDFApp {
             for (path, value) in [
                 ("typography.display.size", 24.0),
                 ("typography.display.line_height", 29.0),
+                // The rail gear, tool slots and title actions share one square hit target.
+                ("size.control.sm", 28.0),
+                ("size.control.md", 32.0),
+                ("size.rail.button", 32.0),
+                ("size.bar.title", 36.0),
+                ("size.bar.tab", crate::chrome::DOCUMENT_TAB_HEIGHT),
+                ("size.bar.options", 40.0),
                 ("radius.button", 6.0),
                 ("radius.window", 10.0),
                 ("typography.label.size", 13.0),
@@ -588,6 +595,24 @@ impl OpenPDFApp {
             root.set_theme(theme);
         }
         root.sizes = Arc::clone(sizes);
+        let tab_height = crate::chrome::document_tab_height(ctx);
+        if tab_height > crate::chrome::DOCUMENT_TAB_HEIGHT {
+            // The theme cache keys these values by identity. Retain one scaled preset per window.
+            root.sizes = ctx.data_mut(|data| {
+                let id = egui::Id::unique("openpdf-mac-title-bar-sizes");
+                if let Some((height, cached)) = data.get_temp::<(f32, Arc<craft::theme::AppSizes>)>(id)
+                    && height == tab_height
+                {
+                    return cached;
+                }
+                let mut adjusted = (**sizes).clone();
+                adjusted.comfortable.insert("size.bar.title".into(), craft::theme::SizeValue::Number(tab_height + 1.0));
+                adjusted.comfortable.insert("size.bar.tab".into(), craft::theme::SizeValue::Number(tab_height));
+                let adjusted = Arc::new(adjusted);
+                data.insert_temp(id, (tab_height, Arc::clone(&adjusted)));
+                adjusted
+            });
+        }
         // Every parameter dialog lays out as a document dialog: inline captions, shaded groups, buttons across the foot.
         root.values.set(craft::ui::patterns::form_dialogs::DialogLayout(craft::ui::patterns::form_dialogs::ParamLayout::Document));
         // OpenPDF's looks, opt-in over the framework's defaults: the filled dropdown triangle, shrinking document

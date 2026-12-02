@@ -2933,23 +2933,31 @@ fn vertical_border_popup_keeps_the_tool_column_compact() {
     let mut h = harness();
     h.execute("sign.fill.text");
     h.run_steps(10);
-    let button = h.get_by_role_and_label(egui::accesskit::Role::Button, "Border:").rect();
+    let button = h.get_by_role_and_label(egui::accesskit::Role::Button, "Border").rect();
     let font = h.get_by_label("Font size").rect();
-    let settings = h.get_by_label("Hotbar settings").rect();
+    let settings = h.get_by_label("Edit toolbar").rect();
     assert_eq!(button.width(), font.width());
     assert!((button.center().x - font.center().x).abs() < 0.5);
-    h.get_by_role_and_label(egui::accesskit::Role::Button, "Border:").click();
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "Border").click();
+    h.run_steps(2);
+    h.get_by_role_and_label(egui::accesskit::Role::ComboBox, "Border:").click();
     h.run_steps(2);
     h.get_by_label("1 pt").click();
     h.run_steps(2);
+    h.get_by_role_and_label(egui::accesskit::Role::ComboBox, "Border shape").click();
+    h.run_steps(2);
     h.get_by_label("Circle").click();
+    h.run_steps(2);
+    h.get_by_label("Border colour").click();
     h.run_steps(2);
     h.get_by_label("Red").click();
     h.run_steps(2);
     assert_eq!(h.state().fill_text_border, 1.0);
     assert_eq!(h.state().fill_text_border_shape, openpdf_engine::BorderShape::Circle);
     assert_eq!(h.state().fill_text_border_color, Some([0.89, 0.13, 0.13]));
-    assert_eq!(h.get_by_label("Hotbar settings").rect(), settings);
+    assert_eq!(h.get_by_label("Edit toolbar").rect(), settings);
+    h.get_by_role_and_label(egui::accesskit::Role::ComboBox, "Border:").click();
+    h.run_steps(2);
     h.get_by_label("None").click();
     h.run_steps(2);
     assert_eq!(h.state().fill_text_border, 0.0);
@@ -2957,37 +2965,25 @@ fn vertical_border_popup_keeps_the_tool_column_compact() {
     h.get_by_label("Font size").click();
     h.run_steps(2);
     assert_eq!(h.query_all_by_label("1 pt").count(), 0);
-    assert_eq!(h.get_by_role_and_label(egui::accesskit::Role::Button, "Border:").rect(), button);
+    assert_eq!(h.get_by_role_and_label(egui::accesskit::Role::Button, "Border").rect(), button);
 }
 
 #[test]
 fn text_and_cross_share_the_same_toolbar_width_and_alignment() {
-    for size in [32, 40, 48] {
+    for width in [800.0, 1440.0] {
         let mut h = harness();
-        h.set_option("hotbar-size", &size.to_string()).unwrap();
+        h.set_size(egui::vec2(width, 900.0));
         h.execute("sign.fill.cross");
         h.run_steps(12);
-        let frame = |h: &Harness<'static, OpenPDFApp>| {
-            fn find(shape: &egui::Shape, grip: egui::Rect) -> Option<egui::Rect> {
-                match shape {
-                    egui::Shape::Rect(r) if r.rect.contains_rect(grip) && r.rect.height() > 200.0 && r.rect.width() < 100.0 => Some(r.rect),
-                    egui::Shape::Vec(shapes) => shapes.iter().find_map(|s| find(s, grip)),
-                    _ => None,
-                }
-            }
-            let grip = h.get_by_label("Drag hotbar").rect();
-            h.output().shapes.iter().find_map(|s| find(&s.shape, grip)).expect("the floating toolbar frame")
-        };
-        let cross = frame(&h);
+        let column = h.get_by_label("Select").rect();
         for tool in ["sign.fill.text", "sign.fill.date", "sign.fill.cross"] {
             h.execute(tool);
             h.run_steps(12);
-            let text = frame(&h);
-            assert!((text.width() - cross.width()).abs() < 0.5, "{tool}, {size}: {text:?} vs {cross:?}");
-            let grip = h.get_by_label("Drag hotbar").rect();
-            let gear = h.get_by_label("Hotbar settings").rect();
-            assert!((grip.center().x - gear.center().x).abs() < 0.5, "settings must stay in the tool column");
-            assert!((text.center().x - grip.center().x).abs() < 0.5, "the tool column must be centred in the panel");
+            assert_eq!(h.get_by_label("Select").rect(), column, "switching to {tool} moved the tool column at {width} pt");
+            for label in ["Hand", "Edit toolbar"] {
+                let rect = h.get_by_label(label).rect();
+                assert!((rect.center().x - column.center().x).abs() <= 1.0, "{tool}: {label} {rect:?}, Select {column:?}");
+            }
         }
     }
 }

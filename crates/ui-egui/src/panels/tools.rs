@@ -101,7 +101,7 @@ fn tool_row(g: &'static ToolGroup, pinned: bool) -> ListRow<'static> {
 fn all_tools(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
     let shown = if app.all_tools_expanded { TOOL_GROUPS.len() } else { COLLAPSED_TOOLS.min(TOOL_GROUPS.len()) };
     let pins: Vec<bool> = TOOL_GROUPS[..shown].iter().map(|g| app.is_tool_pinned(g.id)).collect();
-    let (label, arrow) = if app.all_tools_expanded { ("View less", "chevron-up") } else { ("View more", "chevron-down") };
+    let (label, arrow) = if app.all_tools_expanded { ("View less", "chevron_up") } else { ("View more", "chevron_down") };
     let out = List::<usize>::new(tl!("All tools").to_owned())
         .natural_height(true)
         .select(SelectMode::Single)

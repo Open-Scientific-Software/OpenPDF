@@ -2178,6 +2178,24 @@ fn full_screen_neither_is_remembered_nor_hides_the_last_view() {
 }
 
 #[test]
+fn home_documents_and_open_form_one_aligned_group() {
+    let h = harness(|app| {
+        for name in ["first.pdf", "second.pdf"] {
+            app.open_bytes(&egui::Context::default(), name, None, FIXTURE.to_vec()).unwrap();
+        }
+    });
+    let home = h.get_by_label("Home").rect();
+    let first = h.get_by_label("first.pdf").rect();
+    let last = h.get_by_label("second.pdf").rect();
+    let open = h.get_by_label("Open…").rect();
+    assert!((0.0..=12.0).contains(&(first.left() - home.right())), "Home {home:?}, first tab {first:?}");
+    assert!((0.0..=12.0).contains(&(open.left() - last.right())), "last tab {last:?}, Open {open:?}");
+    for rect in [first, last, open] {
+        assert!((rect.center().y - home.center().y).abs() <= 1.0, "Home {home:?}, control {rect:?}");
+    }
+}
+
+#[test]
 fn chrome_controls_share_sizes_and_search_has_vertical_padding() {
     let h = harness(|app| {
         app.open_bytes(&egui::Context::default(), "spacing.pdf", None, FIXTURE.to_vec()).unwrap();
@@ -2186,12 +2204,9 @@ fn chrome_controls_share_sizes_and_search_has_vertical_padding() {
     let help = h.get_by_label("Keyboard shortcuts").rect();
     assert_eq!(help.height(), 32.0, "title-bar icons match the tools row");
     assert_eq!(search.height(), 28.0, "search leaves breathing room in the 40 pt row");
-    let edit = h.query_all_by_label("Edit").map(|node| node.rect()).find(|rect| rect.height() == 36.0).expect("Edit mode tab");
-    assert!((search.center().y - edit.center().y).abs() < 1.0, "search aligns with the tools");
+    let edit = h.get_by_role_and_label(egui::accesskit::Role::Tab, "Edit").rect();
+    assert!((search.center().y - edit.center().y).abs() < 1.0, "search {search:?} aligns with Edit {edit:?}");
     assert!(search.top() - edit.top() >= 4.0 && edit.bottom() - search.bottom() >= 4.0);
-    if cfg!(target_os = "macos") {
-        assert!(h.get_by_label("Home").rect().left() >= 86.0, "Home clears the window controls comfortably");
-    }
 }
 
 #[test]
@@ -2209,10 +2224,23 @@ fn tools_controls_fit_inside_the_row_without_shifting_its_centre() {
 #[test]
 fn scaled_interface_keeps_space_for_native_window_buttons() {
     for scale in ["50", "75", "100", "150"] {
-        let h = harness(|app| {
-            app.set_option(&egui::Context::default(), "ui-scale", scale).unwrap();
-            app.open_bytes(&egui::Context::default(), "scaled.pdf", None, FIXTURE.to_vec()).unwrap();
+        use craft::window::policy::{Decision, Desktop, DesktopKind, Frame, MacInset};
+        let mut h = Harness::builder().with_size(egui::vec2(1400.0, 900.0)).build_eframe(move |cc| {
+            let desktop = Desktop { kind: DesktopKind::Other, ssd: None, gtk_theme: None, icon_theme: None };
+            let frame = Frame::Inset(MacInset::default());
+            let spec = craft::ui::InstallSpec::new(Default::default(), std::sync::Arc::new(craft::window::system::NoWindows)).frame(Decision {
+                frame,
+                overridden: None,
+                desktop,
+            });
+            craft::ui::shell::embed::install(&cc.egui_ctx, spec, &openpdf_ui_egui::fonts::ui_fonts(openpdf_ui_egui::i18n::Lang::EN)).unwrap();
+            let mut app = crate::control::new_app();
+            app.set_option(&cc.egui_ctx, "language", "en").unwrap();
+            app.set_option(&cc.egui_ctx, "ui-scale", scale).unwrap();
+            app.open_bytes(&cc.egui_ctx, "scaled.pdf", None, FIXTURE.to_vec()).unwrap();
+            app
         });
+        h.run_steps(6);
         let zoom = h.ctx.zoom_factor();
         assert!(h.get_by_label("Home").rect().left() * zoom >= 85.5, "native buttons stay clear at {scale}%");
         assert!(h.get_by_label("scaled.pdf").rect().height() * zoom >= 27.0, "native buttons fit vertically at {scale}%");

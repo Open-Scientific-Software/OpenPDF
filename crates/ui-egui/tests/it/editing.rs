@@ -2790,12 +2790,12 @@ fn password_prompt_opens_and_security_tab_reports_the_details() {
 /// off the buttons' centre line.
 #[test]
 fn the_security_notice_wraps_beside_its_buttons_and_lines_up_with_them() {
-    fn message_rect(shape: &egui::Shape) -> Option<(egui::Rect, f32)> {
+    fn message_rect(shape: &egui::Shape) -> Option<(egui::Rect, f32, usize)> {
         match shape {
             egui::Shape::Vec(shapes) => shapes.iter().find_map(message_rect),
             egui::Shape::Text(text) if text.galley.text().starts_with("This document is secured") => {
                 let first = text.galley.rows.first()?;
-                Some((egui::Rect::from_min_size(text.pos, text.galley.size()), first.pos.y + first.row.size.y / 2.0))
+                Some((egui::Rect::from_min_size(text.pos, text.galley.size()), first.pos.y + first.row.size.y / 2.0, text.galley.rows.len()))
             }
             _ => None,
         }
@@ -2813,7 +2813,7 @@ fn the_security_notice_wraps_beside_its_buttons_and_lines_up_with_them() {
             }
         });
         h.run_steps(4);
-        let (msg, first_line_offset) =
+        let (msg, first_line_offset, lines) =
             h.output().shapes.iter().find_map(|shape| message_rect(&shape.shape)).expect("the security message is painted");
         let button = h.get_by_label("Security settings").rect();
         let dismiss = h.get_by_label("Dismiss").rect();
@@ -2828,7 +2828,7 @@ fn the_security_notice_wraps_beside_its_buttons_and_lines_up_with_them() {
         assert!(msg.top() >= button.top(), "{width}: the message stays inside the bar: {msg:?} vs {button:?}");
         let first_line = msg.top() + first_line_offset;
         assert!((first_line - button.center().y).abs() <= 1.5, "{width}: first line centred on the buttons: {msg:?} vs {button:?}");
-        assert_eq!(msg.height() > button.height(), wraps, "{width}: {msg:?}");
+        assert_eq!(lines > 1, wraps, "{width}: {msg:?}");
     }
 }
 

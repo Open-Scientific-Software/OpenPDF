@@ -52,19 +52,19 @@ pub(crate) fn app_on(host: Host) -> OpenPDFApp {
 
 /// An app on the default host: threads run its jobs and every picker answers Cancelled.
 pub(crate) fn new_app() -> OpenPDFApp {
-    app_on(Host::builder(info()).i18n(openpdf_ui_egui::i18n::host_catalogs()).build())
+    app_on(Host::builder(info()).i18n(crate::support::test_catalogs()).build())
 }
 
 /// An app whose pickers answer from `files`.
 pub(crate) fn app_with_files(files: Arc<ScriptedFiles>) -> OpenPDFApp {
-    app_on(Host::builder(info()).files(files).build())
+    app_on(Host::builder(info()).i18n(crate::support::test_catalogs()).files(files).build())
 }
 
 /// An app whose background jobs wait until the test runs them (`jobs.run_all()`), so a request that
 /// starts one is answered `pending` until then.
 pub(crate) fn app_with_manual_jobs() -> (OpenPDFApp, Arc<ManualJobs>) {
     let jobs = Arc::new(ManualJobs::new());
-    (app_on(Host::builder(info()).jobs(jobs.clone()).build()), jobs)
+    (app_on(Host::builder(info()).i18n(crate::support::test_catalogs()).jobs(jobs.clone()).build()), jobs)
 }
 
 /// Sends a request without waiting; its answer arrives on the returned receiver once a frame has

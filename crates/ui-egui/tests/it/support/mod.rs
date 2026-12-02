@@ -105,10 +105,14 @@ fn app_info() -> AppInfo {
 }
 
 /// Fixtures type decimal points regardless of the developer machine's regional settings.
-fn test_host_builder() -> craft::host::HostBuilder {
-    let (catalogs, _) = craft_i18n::I18n::new(&[], &["en"]);
+pub(crate) fn test_catalogs() -> Arc<craft_i18n::I18n> {
+    let catalogs = openpdf_ui_egui::i18n::host_catalogs();
     catalogs.set_region(&craft_i18n::Region::from_tag("en-US"), craft_i18n::Digits::Locale);
-    Host::builder(app_info()).i18n(Arc::new(catalogs))
+    catalogs
+}
+
+fn test_host_builder() -> craft::host::HostBuilder {
+    Host::builder(app_info()).i18n(test_catalogs())
 }
 
 /// A host whose threads run its jobs and whose pickers answer Cancelled.

@@ -11,9 +11,8 @@ use craft::platform::open::CAN_REVEAL;
 use craft::ui::buttons::Button;
 use craft::ui::contract::overlay::Dismiss;
 use craft::ui::contract::{
-    Bind, CollectionEvent, DropAt, DropKind, DropPlace, ListDrag, Props as _, ReorderRule, Show as _, ShowCollection as _, ShowContainer as _, Sizing,
+    Bind, CollectionEvent, DropAt, DropKind, DropPlace, ListDrag, Props as _, ReorderRule, Show as _, ShowCollection as _, ShowContainer as _,
 };
-use craft::ui::layout_components::Row;
 use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::popover::Popover;
 use craft::ui::runtime::windows::{WindowAction, WindowHost};
@@ -93,8 +92,7 @@ pub(crate) fn strip(app: &mut OpenPDFApp, ui: &mut egui::Ui, place: Place) {
         })
     };
 
-    let shown = show_strip_row(ui, place, entries.len(), make_strip, show_strip);
-    let Ok(output) = shown else { return };
+    let output = show_strip_row(ui, place, entries.len(), make_strip, show_strip);
     let group_rects = paint_group_overlays(app, ui, &output.tab_rects);
     let response = output.response.response.clone();
     handle_strip_output(app, ui, place, &entries, output);
@@ -125,7 +123,7 @@ fn build_strip_entries(app: &mut OpenPDFApp, ui: &egui::Ui, place: Place) -> (Ve
                     modified: false,
                     closable: false,
                     tooltip: Some(tip),
-                    icon: Some(IconId::new(if g.collapsed { "chevron-right" } else { "chevron-down" })),
+                    icon: Some(IconId::new(if g.collapsed { "chevron_right" } else { "chevron_down" })),
                 });
             }
             if app.group(gid).is_some_and(|g| g.collapsed) {
@@ -178,56 +176,61 @@ fn show_strip_row<'a>(
     item_count: usize,
     mut make_strip: impl FnMut() -> TabStrip<'a, StripTab>,
     mut show_strip: impl FnMut(&mut egui::Ui, TabStrip<'a, StripTab>) -> TabStripOutput<StripTab>,
-) -> Result<TabStripOutput<StripTab>, egui::Response> {
+) -> TabStripOutput<StripTab> {
     if place != Place::Main {
-        return Ok(show_strip(ui, make_strip()));
+        return show_strip(ui, make_strip());
     }
-    let mut shown = None;
-    let row = Row::new().sizing(Sizing::FillWidth).show(ui, |ui, _| {
-        let strip = show_strip(ui, make_strip());
+    ui.scope(|ui| {
         let memory = ui.scope_id().with("document-tabs-trailing-width");
         let held = ui.ctx().data_mut(|d| d.get_temp::<f32>(memory).unwrap_or(0.0));
-        let slot = ui.allocate_exact_size(egui::vec2(held, strip.response.response.rect.height()), egui::Sense::hover()).0;
+        let lane = ui.available_rect_before_wrap();
+        let rtl = ui.layout().prefer_right_to_left();
+        let gap = ui.spacing().item_spacing.x;
+        let reserved = (held + gap).min(lane.width());
+        let mut tabs = lane;
+        let tab_height = super::document_tab_height(ui.ctx());
+        tabs.min.y = lane.center().y - tab_height / 2.0;
+        tabs.max.y = tabs.min.y + tab_height;
+        if rtl {
+            tabs.min.x += reserved;
+        } else {
+            tabs.max.x -= reserved;
+        }
+        let strip = ui.scope_builder(egui::UiBuilder::new().max_rect(tabs), |ui| show_strip(ui, make_strip())).inner;
         let all_show = strip.tab_rects.len() == item_count;
-        let after = match strip.tab_rects.last() {
-            Some((_, rect)) if all_show => Some(rect.right() + ui.spacing().item_spacing.x),
-            None => Some(strip.response.response.rect.left()),
-            _ => None,
-        };
-        let (room, layout) = match after {
-            Some(at) if !ui.layout().prefer_right_to_left() => {
-                let end = slot.right().min(ui.clip_rect().right().max(slot.left()));
-                let left = at.min(slot.left()).min(end - held).max(strip.response.response.rect.left());
-                (
-                    egui::Rect::from_min_max(egui::pos2(left, slot.top()), egui::pos2(slot.right().max(left + 400.0), slot.bottom())),
-                    egui::Layout::left_to_right(egui::Align::Center),
-                )
-            }
-            _ => {
-                let end = slot.right().min(ui.clip_rect().right().max(slot.left()));
-                (
-                    egui::Rect::from_min_max(egui::pos2(end - slot.width(), slot.top()), egui::pos2(end, slot.bottom())),
-                    egui::Layout::right_to_left(egui::Align::Center),
-                )
-            }
+        let last = strip.tab_rects.last().filter(|_| all_show).map(|(_, rect)| rect);
+        let mut room = lane;
+        let layout = if rtl {
+            room.max.x = last
+                .map_or(if item_count == 0 { lane.right() } else { tabs.left() - gap }, |r| r.left() - gap)
+                .max(lane.left() + held)
+                .min(lane.right());
+            egui::Layout::right_to_left(egui::Align::Center)
+        } else {
+            room.min.x = last
+                .map_or(if item_count == 0 { lane.left() } else { tabs.right() + gap }, |r| r.right() + gap)
+                .min(lane.right() - held)
+                .max(lane.left());
+            egui::Layout::left_to_right(egui::Align::Center)
         };
         let builder = egui::UiBuilder::new().max_rect(room).layout(layout);
         let shown_open = ui.scope_builder(builder, |ui| {
             Button::command("file.open").variant(craft::theme::Variant::GHOST).icon(IconId::new("plus")).show(ui).response.rect
         });
-        let drawn = shown_open.response.rect.width();
         let open = shown_open.inner;
+        let drawn = open.width();
         if all_show {
             let occupied = strip.tab_rects.iter().fold(open, |rect, (_, tab)| rect.union(*tab));
             window_drag_gap(ui, strip.response.response.rect, occupied);
         }
-        if (drawn - held).abs() > 0.5 {
+        // Measurement passes return an empty response. Only a painted button can reserve its width.
+        if drawn > 0.0 && (drawn - held).abs() > 0.5 {
             ui.ctx().data_mut(|d| d.insert_temp(memory, drawn));
             ui.ctx().request_repaint();
         }
-        shown = Some(strip);
-    });
-    shown.ok_or(row.output)
+        strip
+    })
+    .inner
 }
 
 /// The strip and Open overlap in layout. Only the unused strip after both moves the window.

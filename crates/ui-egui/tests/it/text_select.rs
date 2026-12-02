@@ -56,7 +56,9 @@ fn harness_clip(pdf: Vec<u8>, clipboard: RecordingClipboard, setup: impl FnOnce(
         }
     });
     // Wait for the text layer itself (#1277), not for a fixed second.
-    crate::support::wait_until(&mut h, "the page's text layer", |app| app.views[0].glyph_screen_pos(0, 5).is_some() && !app.render_pending());
+    crate::support::wait_until(&mut h, "the page's text layer", |app| {
+        app.views.first().is_some_and(|view| view.glyph_screen_pos(0, 5).is_some() && !view.render_pending())
+    });
     let at = h.state().views[0].glyph_screen_pos(0, 5).expect("text layer loaded");
     h.hover_at(at);
     h.run_steps(1);

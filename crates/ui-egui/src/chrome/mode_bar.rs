@@ -6,7 +6,7 @@ use craft::behavior::{DisplayOrder, IconId, ItemSource, SelectionChange};
 use craft::keymap::CommandRef;
 use craft::ui::bars::{Bar, BarKind};
 use craft::ui::buttons::{CommandSearch, IconButton};
-use craft::ui::contract::{Bind, CollectionEvent, Props as _, Show as _, ShowCollection as _, ShowContainer as _};
+use craft::ui::contract::{Bind, CollectionEvent, Props as _, Show as _, ShowCollection as _, ShowContainer as _, Sizing};
 use craft::ui::layout_components::Row;
 use craft::ui::menu::HelpEntry;
 use craft::ui::patterns::panels::CommandPalette;
@@ -46,7 +46,7 @@ impl ItemSource<usize> for ModeTabs {}
 pub(super) fn show(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
     let hidden = app.hidden_interface();
     let menus = app.native_menu.is_none() && !hidden.menubar;
-    Row::new().show(ui, |ui, _| {
+    Row::new().sizing(Sizing::Fill).show(ui, |ui, _| {
         if menus {
             app.menu_bar_ui(ui);
         }
@@ -58,6 +58,7 @@ pub(super) fn show(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
         // The document may hide the tools (`crate::viewer_prefs`): the mode strip, the buttons and the search.
         let shown = MODES.iter().position(|(mode, _)| *mode == app.mode);
         Bar::new(tl!("Modes"), BarKind::Tool)
+            .compact()
             .trailing(|ui, _| {
                 if hidden.toolbar {
                     return;
@@ -65,7 +66,7 @@ pub(super) fn show(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
                 if compact_search {
                     IconButton::command(IconId::new("search"), "view.palette").label(tl!("Find tools and commands")).show(ui);
                 } else {
-                    CommandSearch::new("view.palette", tl!("Find tools and commands")).show(ui);
+                    CommandSearch::new("view.palette", tl!("Find tools and commands")).size(craft::theme::ControlSize::Sm).show(ui);
                 }
                 // Production puts the search first and the document buttons at the right edge.
                 if document_buttons {
@@ -79,7 +80,7 @@ pub(super) fn show(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
                     return;
                 }
                 // The bar lays its parts out along an unbounded row, so the strip takes its natural length (16.3).
-                let strip = TabStrip::new(tl!("Modes")).kind(TabKind::Text).natural_height(true);
+                let strip = TabStrip::new(tl!("Modes")).kind(TabKind::Ribbon).natural_height(true);
                 let strip = match shown {
                     Some(at) => strip.shown(at),
                     None => strip,
