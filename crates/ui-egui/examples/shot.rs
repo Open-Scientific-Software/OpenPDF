@@ -59,6 +59,14 @@ fn load_ocr_verify(app: &mut OpenPDFApp) -> Result<(), String> {
     Ok(())
 }
 
+/// Use the desktop shell and keep its dialogs in the captured window.
+fn screenshot_app(ctx: &egui::Context) -> Result<OpenPDFApp, String> {
+    let spec = craft::ui::InstallSpec::new(craft::host::target::ShellInfo::default(), std::sync::Arc::new(craft::window::system::NoWindows));
+    let fonts = openpdf_ui_egui::fonts::ui_fonts(openpdf_ui_egui::i18n::Lang::EN);
+    craft::ui::shell::embed::install(ctx, spec, &fonts).map_err(|error| format!("could not install the desktop runtime: {error:?}"))?;
+    Ok(OpenPDFApp::new(ctx))
+}
+
 fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
     let out = args.next().ok_or("usage: shot <out.png> [file.pdf] [--option value …]")?;
@@ -81,7 +89,10 @@ fn main() -> Result<(), String> {
         }
     }
     let mut harness = Harness::builder().with_size(size).with_pixels_per_point(scale).build_eframe(move |cc| {
-        let mut app = OpenPDFApp::new(&cc.egui_ctx);
+        let mut app = screenshot_app(&cc.egui_ctx).unwrap_or_else(|error| {
+            eprintln!("shot: {error}");
+            std::process::exit(1);
+        });
         if ocr_verify {
             if let Err(e) = load_ocr_verify(&mut app) {
                 eprintln!("shot: --ocr-verify: {e}");
@@ -127,4 +138,17 @@ fn main() -> Result<(), String> {
     std::fs::write(&out, encoded).map_err(|e| e.to_string())?;
     eprintln!("shot: wrote {out} ({w}×{h})");
     Ok(())
+}
+
+#[test]
+fn screenshot_shell_can_draw_preferences() {
+    use egui_kittest::kittest::Queryable as _;
+    let mut harness = Harness::builder().with_size(egui::vec2(800.0, 620.0)).build_eframe(|cc| {
+        let mut app = screenshot_app(&cc.egui_ctx).unwrap();
+        app.set_option(&cc.egui_ctx, "language", "en").unwrap();
+        app.set_option(&cc.egui_ctx, "dialog", "preferences").unwrap();
+        app
+    });
+    harness.run_steps(4);
+    harness.get_by_role_and_label(egui::accesskit::Role::ComboBox, "Interface language");
 }
