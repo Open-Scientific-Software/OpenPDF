@@ -25,16 +25,16 @@ mod tests {
     use std::ffi::OsString;
     use std::path::PathBuf;
 
-    #[cfg(any(windows, all(unix, not(target_os = "macos"))))]
+    #[cfg(any(windows, unix))]
     use craft_nightly::launch_arguments;
     use craft_nightly::{BuildFlavor, NIGHTLY_V1_CONTRACT, Profile, ProfileError, StartupOptions, canonical_profile_root, parse_startup};
 
     use crate::profile_root;
 
-    #[cfg(any(windows, all(unix, not(target_os = "macos"))))]
+    #[cfg(any(windows, unix))]
     struct TempProfileDir(PathBuf);
 
-    #[cfg(any(windows, all(unix, not(target_os = "macos"))))]
+    #[cfg(any(windows, unix))]
     impl TempProfileDir {
         fn new(label: &str) -> Self {
             #[cfg(unix)]
@@ -48,7 +48,7 @@ mod tests {
         }
     }
 
-    #[cfg(any(windows, all(unix, not(target_os = "macos"))))]
+    #[cfg(any(windows, unix))]
     impl Drop for TempProfileDir {
         fn drop(&mut self) {
             let _ = std::fs::remove_dir_all(&self.0);
@@ -143,11 +143,31 @@ mod tests {
         }
     }
 
-    #[cfg(all(unix, not(target_os = "macos")))]
+    // Real bootstrap installs an immutable process-wide profile. Run it in its own process
+    // so stable startup tests can also exercise their real default in the same suite.
+    #[cfg(any(windows, unix))]
+    fn socket_test_in_child() -> bool {
+        const CHILD: &str = "OPENPDF_SOCKET_TEST_CHILD";
+        let thread = std::thread::current();
+        let name = thread.name().expect("the test harness names each test thread");
+        if std::env::var(CHILD).as_deref() == Ok(name) {
+            return true;
+        }
+        let status =
+            std::process::Command::new(std::env::current_exe().unwrap()).args(["--exact", name, "--nocapture"]).env(CHILD, name).status().unwrap();
+        assert!(status.success(), "isolated profile test failed: {status}");
+        assert!(!super::current().is_nightly(), "nightly bootstrap must stay in the child process");
+        false
+    }
+
+    #[cfg(unix)]
     #[test]
-    fn linux_nightly_profile_accepts_existing_single_instance_socket() {
+    fn unix_nightly_profile_accepts_existing_single_instance_socket() {
         use std::os::unix::net::UnixListener;
 
+        if !socket_test_in_child() {
+            return;
+        }
         let tmp = TempProfileDir::new("si");
         let profile = tmp.0.join("p");
         let single_instance = profile.join("single-instance");
@@ -173,6 +193,9 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn windows_nightly_profile_accepts_existing_single_instance_socket() {
+        if !socket_test_in_child() {
+            return;
+        }
         let tmp = TempProfileDir::new("si");
         let profile = tmp.0.join("p");
         let single_instance = profile.join("single-instance");
