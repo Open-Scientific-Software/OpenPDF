@@ -54,7 +54,7 @@ fn spy() -> Spy {
             let id = serde_json::from_str::<serde_json::Value>(&line).ok().and_then(|v| v.get("id").cloned()).unwrap_or_default();
             seen.push_str(&line);
             seen.push('\n');
-            if writeln!(write, "{}", serde_json::json!({ "jsonrpc": "2.0", "id": id, "result": { "ok": true } })).is_err() {
+            if writeln!(write, "{}", serde_json::json!({ "id": id, "ok": true, "result": {} })).is_err() {
                 break;
             }
         }
@@ -90,7 +90,7 @@ fn write_private(path: &Path, text: &str) {
     // restricts it (#3922).
     #[cfg(windows)]
     {
-        use openpdf_platform::owner_only;
+        use craft::platform::owner_only;
         owner_only::restrict_to_owner(path, &owner_only::current_user_sid().unwrap()).unwrap();
         // The file the CLI is handed must already pass its check, or a refusal below would be
         // the helper's fault, not the CLI's.

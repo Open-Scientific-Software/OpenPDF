@@ -287,7 +287,7 @@ mod tests {
     fn current_graph_shape_passes() {
         let g = [
             c("openpdf-geom", &[]),
-            c("openpdf-render", &[("hayro", Normal, false), ("lopdf", Normal, false)]),
+            c("openpdf-render", &[("craft-pdf", Normal, false), ("lopdf", Normal, false)]),
             c("openpdf-engine", &[("openpdf-render", Normal, true)]),
             c("openpdf-ui-egui", &[("openpdf-engine", Normal, true), ("egui", Normal, false), ("egui_kittest", Dev, false)]),
             c("openpdf", &[("openpdf-ui-egui", Normal, true)]),

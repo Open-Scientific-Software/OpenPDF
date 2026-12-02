@@ -1,12 +1,13 @@
-use super::options::{UI_OPTIONS, flag, positional, validate_options};
-use super::{CliError, Duration, stdout_line};
+//! Operate the local UI using its owner-only endpoint file.
 
-// ---- UI control channel client -----------------------------------------------------------------
+use craft::automation::client::ControlClient;
+
+use super::options::{UI_OPTIONS, flag, positional, validate_options};
+use super::{CliError, stdout_line};
 
 /// One request to a running app's control channel (`openpdf --control FILE`).
 pub(crate) fn ui(args: &[String]) -> Result<(), CliError> {
     validate_options("ui", args, UI_OPTIONS)?;
-    use std::io::{BufRead, BufReader, Write as _};
     let file = flag(args, "--control").ok_or("ui: missing --control FILE (start the app with `openpdf --control FILE`)")?;
     let info = read_control_file(file)?;
     let port = info["port"].as_u64().ok_or(format!("{file}: no port"))?;
@@ -14,39 +15,27 @@ pub(crate) fn ui(args: &[String]) -> Result<(), CliError> {
     let port = u16::try_from(port).map_err(|_| format!("{file}: {port} is not a port number"))?;
     let token = info["token"].as_str().ok_or(format!("{file}: no token"))?;
     let pos = positional(args, UI_OPTIONS);
-    let method = *pos.first().ok_or("ui: missing method (state, inspect, click, drag, type, key, command, commands, set, open, screenshot)")?;
+    let method =
+        *pos.first().ok_or("ui: missing method (state, inspect, click, move, release, type, key, command, commands, set, open, screenshot, …)")?;
     let method = if method.starts_with("ui.") { method.to_string() } else { format!("ui.{method}") };
     let mut params = serde_json::Map::new();
     for kv in pos.iter().skip(1) {
         let (k, v) = kv.split_once('=').ok_or(format!("ui: expected key=value, got {kv:?}"))?;
         params.insert(k.to_string(), serde_json::from_str(v).unwrap_or_else(|_| serde_json::Value::String(v.to_string())));
     }
-    let stream =
-        std::net::TcpStream::connect(("127.0.0.1", port)).map_err(|e| format!("can't reach the app on port {port}: {e} (is it still running?)"))?;
-    stream.set_read_timeout(Some(Duration::from_secs(40))).map_err(|e| e.to_string())?;
-    let mut write = stream.try_clone().map_err(|e| e.to_string())?;
-    let mut lines = BufReader::new(stream).lines();
-    let mut rpc = |id: u64, method: &str, params: serde_json::Value| -> Result<serde_json::Value, String> {
-        writeln!(write, "{}", serde_json::json!({ "jsonrpc": "2.0", "id": id, "method": method, "params": params })).map_err(|e| e.to_string())?;
-        let line = lines.next().ok_or("the app closed the connection")?.map_err(|e| e.to_string())?;
-        let reply: serde_json::Value = serde_json::from_str(&line).map_err(|e| e.to_string())?;
-        match reply.get("error") {
-            Some(e) => Err(e["message"].as_str().unwrap_or("error").to_string()),
-            None => Ok(reply["result"].clone()),
-        }
-    };
-    rpc(1, "auth", serde_json::json!({ "token": token }))?;
-    let mut result = rpc(2, &method, serde_json::Value::Object(params))?;
-    if let (Some(out), Some(data)) = (flag(args, "--out"), result.get("png_base64").and_then(|d| d.as_str())) {
+
+    let addr = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+    let mut client = ControlClient::connect(addr, token).map_err(|e| format!("can't reach the app on port {port}: {e} (is it still running?)"))?;
+    let mut result = client.call(&method, serde_json::Value::Object(params))?;
+    if let (Some(out), Some(data)) = (flag(args, "--out"), result.get("base64").and_then(|d| d.as_str())) {
         use base64::Engine as _;
         let png = base64::engine::general_purpose::STANDARD.decode(data).map_err(|e| e.to_string())?;
         std::fs::write(out, png).map_err(|e| format!("{out}: {e}"))?;
-        result["png_base64"] = serde_json::json!(format!("written to {out}"));
+        result["base64"] = serde_json::json!(format!("written to {out}"));
     }
     stdout_line(format_args!("{}", serde_json::to_string_pretty(&result).unwrap_or_default()))?;
     Ok(())
 }
-
 /// Most a control file may hold. The app writes under 100 bytes.
 const CONTROL_FILE_MAX: u64 = 64 * 1024;
 
@@ -100,7 +89,7 @@ fn read_control_file(file: &str) -> Result<serde_json::Value, String> {
     // run, the file isn't trusted either.
     #[cfg(windows)]
     let text = {
-        use openpdf_platform::owner_only;
+        use craft::platform::owner_only;
         let me = owner_only::current_user_sid().map_err(|e| format!("{file}: can't check who owns it: {e}. {CONTROL_FILE_ADVICE}"))?;
         let (sddl, bytes) = owner_only::read_with_sddl(std::path::Path::new(file), CONTROL_FILE_MAX)
             .map_err(|e| format!("{file}: can't check who owns it: {e}. {CONTROL_FILE_ADVICE}"))?;
@@ -152,7 +141,7 @@ mod tests {
         let path = file.to_string_lossy().into_owned();
         let refused = super::read_control_file(&path).unwrap_err();
         assert!(refused.contains("another account") && refused.contains("%USERPROFILE%"), "{refused}");
-        openpdf_platform::owner_only::restrict_to_owner(&file, &openpdf_platform::owner_only::current_user_sid().unwrap()).unwrap();
+        craft::platform::owner_only::restrict_to_owner(&file, &craft::platform::owner_only::current_user_sid().unwrap()).unwrap();
         assert_eq!(super::read_control_file(&path).unwrap()["token"].as_str(), Some("t0ken"));
         // The contents come with the check, capped: exactly the limit is read, one byte more is refused.
         let padded = |len: usize| {
