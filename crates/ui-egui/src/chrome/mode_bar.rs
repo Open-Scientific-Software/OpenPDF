@@ -48,7 +48,10 @@ pub(super) fn show(app: &mut OpenPDFApp, ui: &mut egui::Ui) {
     let menus = app.native_menu.is_none() && !hidden.menubar;
     Row::new().sizing(Sizing::Fill).show(ui, |ui, _| {
         if menus {
-            app.menu_bar_ui(ui);
+            // Match the inset of the neighboring mode buttons.
+            let tokens = &craft::ui::runtime::env::Env::of(ui).tokens;
+            let inset = ((tokens.size.bar.options - tokens.size.control.md) * 0.5).max(0.0).round() as i8;
+            egui::Frame::NONE.inner_margin(egui::Margin::symmetric(0, inset)).show(ui, |ui| app.menu_bar_ui(ui));
         }
         // Production replaces the search field with its icon when the field cannot keep its minimum width.
         let compact_search = ui.available_width() < 140.0 + 116.0;

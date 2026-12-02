@@ -2092,3 +2092,36 @@ fn format_text_size_field_keeps_room_for_its_value() {
     let align = h.get_by_label_contains("Alignment").rect();
     assert!(align.max.x <= 330.0, "the alignment menu stays inside the pane: {align:?}");
 }
+
+#[test]
+fn the_navigation_rail_and_modes_align_with_neighboring_controls() {
+    use egui::accesskit::Role;
+    let (h, _) = harness();
+    let midpoint = |role, name| h.get_by_role_and_label(role, name).rect().center();
+    let menu = midpoint(Role::MenuItem, "File");
+    let mode = midpoint(Role::Tab, "All tools");
+    assert!((menu.y - mode.y).abs() <= 2.0, "the modes and menus share a line: {menu:?}, {mode:?}");
+    let pages = midpoint(Role::Button, "Page thumbnails");
+    let zoom = midpoint(Role::Button, "Zoom in");
+    assert!((pages.x - zoom.x).abs() <= 1.0, "the view controls align with the panel icons: {pages:?}, {zoom:?}");
+}
+
+#[test]
+fn a_horizontal_toolbar_fits_its_controls_above_or_below_the_page() {
+    use egui::accesskit::Role;
+    for edge in ["Top", "Bottom"] {
+        let (mut h, c) = harness();
+        ok(&mut h, &c, "ui.set", json!({"key":"mode","value":"edit"}));
+        ok(&mut h, &c, "ui.dock.apply", json!({"action":{"Move":{"panel":"toolbar","anchor":"document","placement":{"Edge":edge}}}}));
+        for width in [1400.0, 820.0, 620.0, 1400.0] {
+            h.set_size(egui::vec2(width, 900.0));
+            h.run_steps(6);
+            let rail = h.get_by_role_and_label(Role::Toolbar, "Toolbar").rect();
+            let pages = h.get_by_role_and_label(Role::Canvas, "Pages").rect();
+            let grip = h.get_by_role_and_label(Role::Button, "Toolbar").rect();
+            let gap = if edge == "Top" { pages.top() - rail.bottom() } else { grip.top() - pages.bottom() };
+            assert!((-1.0..=12.0).contains(&gap), "{edge}, width {width}: {gap} blank points between the toolbar and the pages");
+            assert!(rail.contains(h.get_by_role_and_label(Role::Button, "Edit toolbar").rect().center()));
+        }
+    }
+}

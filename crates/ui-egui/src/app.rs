@@ -569,6 +569,8 @@ impl OpenPDFApp {
                 ("size.control.sm", 28.0),
                 ("size.control.md", 32.0),
                 ("size.rail.button", 32.0),
+                // A one-row toolbar dock needs only one control height below its header.
+                ("size.pane.least", 32.0),
                 ("size.bar.title", 36.0),
                 ("size.bar.tab", crate::chrome::DOCUMENT_TAB_HEIGHT),
                 ("size.bar.options", 40.0),
